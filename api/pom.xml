@@ -30,36 +30,23 @@
     <name>Apache TomEE :: Jakarta EE 11 Full API</name>
 
     <properties>
-        <geronimo-j2ee-connector_1.6_spec.version>1.0</geronimo-j2ee-connector_1.6_spec.version>
         <geronimo-j2ee-deployment_1.1_spec.version>1.1</geronimo-j2ee-deployment_1.1_spec.version>
-        <geronimo-j2ee-management_1.1_spec.version>1.0.1</geronimo-j2ee-management_1.1_spec.version>
-        <geronimo-jaxr_1.0_spec.version>2.1</geronimo-jaxr_1.0_spec.version>
-        <geronimo-jaxrpc_1.1_spec.version>2.1</geronimo-jaxrpc_1.1_spec.version>
         <geronimo-osgi.version>1.1</geronimo-osgi.version>
 
         <!-- Web Profile -->
         <jakarta.annotation-api.version>3.0.0</jakarta.annotation-api.version>
-        <jakarta.authentication-api.version>3.1.0</jakarta.authentication-api.version>
         <jakarta.ejb-api.version>4.0.1</jakarta.ejb-api.version>
-        <jakarta.el-api.version>5.0.1</jakarta.el-api.version>
         <jakarta.enterprise.cdi-api.version>4.1.0</jakarta.enterprise.cdi-api.version>
-        <jakarta.enterprise.lang-model-api.version>4.0.1</jakarta.enterprise.lang-model-api.version>
+        <jakarta.enterprise.lang-model-api.version>4.1.0</jakarta.enterprise.lang-model-api.version>
 
-        <!--
-        <jakarta.faces-api.version>3.0.0</jakarta.faces-api.version>
-        -->
         <jakarta.inject.version>2.0.0</jakarta.inject.version>
         <jakarta.interceptor-api.version>2.2.0</jakarta.interceptor-api.version>
         <jakarta.json-api.version>2.1.1</jakarta.json-api.version>
         <jakarta.json.bind-api.version>3.0.0</jakarta.json.bind-api.version>
         <jakarta.persistence-api.version>3.2.0</jakarta.persistence-api.version>
         <jakarta.security.enterprise-api.version>4.0.0</jakarta.security.enterprise-api.version>
-        <jakarta.servlet-api.version>6.0.0</jakarta.servlet-api.version>
-        <jakarta.servlet.jsp-api.version>3.1.0</jakarta.servlet.jsp-api.version>
-        <jakarta.servlet.jsp.jstl-api.version>3.0.0</jakarta.servlet.jsp.jstl-api.version>
         <jakarta.transaction-api.version>2.0.1</jakarta.transaction-api.version>
         <jakarta.validation-api.version>3.1.1</jakarta.validation-api.version>
-        <jakarta.websocket-api.version>2.2.0</jakarta.websocket-api.version>
         <jakarta.ws.rs-api.version>4.0.0</jakarta.ws.rs-api.version>
         <jakarta.data-api.version>1.0.1</jakarta.data-api.version>
 
@@ -68,12 +55,10 @@
 
         <!--  Full platform -->
         <geronimo-activation_2.0_spec.version>1.0.0</geronimo-activation_2.0_spec.version>
-        <!--    <jakarta.activation-api.version>2.1.2</jakarta.activation-api.version>-->
         <jakarta.authorization-api.version>3.0.0</jakarta.authorization-api.version>
         <jakarta.batch-api.version>2.1.1</jakarta.batch-api.version>
         <jakarta.enterprise.concurrent-api.version>3.1.1</jakarta.enterprise.concurrent-api.version>
         <jakarta.jms-api.version>3.1.0</jakarta.jms-api.version>
-        <jakarta.mail-api.version>2.1.0</jakarta.mail-api.version>
         <jakarta.resource-api.version>2.1.0</jakarta.resource-api.version>
     </properties>
 
@@ -121,10 +106,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
-                <configuration>
-                    <source>11</source>
-                    <target>11</target>
-                </configuration>
             </plugin>
 
             <plugin>
@@ -199,7 +180,7 @@
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <manifestEntries>
                                         <Export-Package>
-                                            jakarta.xml,jakarta.xml.namespace,jakarta.xml.registry,jakarta.xml.registry.infomodel,jakarta.xml.rpc,jakarta.xml.rpc.encoding,jakarta.xml.rpc.handler,jakarta.xml.rpc.handler.soap,jakarta.xml.rpc.holders,jakarta.xml.rpc.server,jakarta.xml.rpc.soap,jakarta.xml.stream,jakarta.xml.stream.events,jakarta.xml.stream.util,jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.enterprise,jakarta.enterprise.deploy,jakarta.enterprise.deploy.model,jakarta.enterprise.deploy.model.exceptions,jakarta.enterprise.deploy.shared,jakarta.enterprise.deploy.shared.factories,jakarta.enterprise.deploy.spi,jakarta.enterprise.deploy.spi.exceptions,jakarta.enterprise.deploy.spi.factories,jakarta.enterprise.deploy.spi.status,jakarta.management,jakarta.management.j2ee,jakarta.management.j2ee.statistics,jakarta.security,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.transaction.xa,jakarta.servlet,jakarta.servlet.http,jakarta.servlet.resources,jakarta.ws.rs
+                                            jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.ws.rs
                                         </Export-Package>
                                         <Import-Package>org.apache.geronimo.osgi.registry.api;resolution:=optional
                                         </Import-Package>
@@ -261,7 +242,7 @@
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <manifestEntries>
                                         <Export-Package>
-                                            jakarta.xml,jakarta.xml.namespace,jakarta.xml.registry,jakarta.xml.registry.infomodel,jakarta.xml.rpc,jakarta.xml.rpc.encoding,jakarta.xml.rpc.handler,jakarta.xml.rpc.handler.soap,jakarta.xml.rpc.holders,jakarta.xml.rpc.server,jakarta.xml.rpc.soap,jakarta.xml.stream,jakarta.xml.stream.events,jakarta.xml.stream.util,jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.enterprise,jakarta.enterprise.deploy,jakarta.enterprise.deploy.model,jakarta.enterprise.deploy.model.exceptions,jakarta.enterprise.deploy.shared,jakarta.enterprise.deploy.shared.factories,jakarta.enterprise.deploy.spi,jakarta.enterprise.deploy.spi.exceptions,jakarta.enterprise.deploy.spi.factories,jakarta.enterprise.deploy.spi.status,jakarta.management,jakarta.management.j2ee,jakarta.management.j2ee.statistics,jakarta.security,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.transaction.xa,jakarta.servlet,jakarta.servlet.http,jakarta.servlet.resources,jakarta.ws.rs
+                                            jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.servlet,jakarta.servlet.http,jakarta.ws.rs
                                         </Export-Package>
                                         <Import-Package>org.apache.geronimo.osgi.registry.api;resolution:=optional
                                         </Import-Package>
@@ -326,77 +307,15 @@
             <dependency>
                 <groupId>jakarta.platform</groupId>
                 <artifactId>jakarta.jakartaee-bom</artifactId>
-                <version>10.0.0</version>
+                <version>11.0.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
             <!-- Web Profile -->
-            <!-- From Tomcat
-            <dependency>
-              <groupId>jakarta.servlet</groupId>
-              <artifactId>jakarta.servlet-api</artifactId>
-              <version>${jakarta.servlet-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.servlet</groupId>
-              <artifactId>jakarta.servlet-api</artifactId>
-              <version>${jakarta.servlet-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.servlet.jsp</groupId>
-              <artifactId>jakarta.servlet.jsp-api</artifactId>
-              <version>${jakarta.servlet.jsp-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.servlet.jsp</groupId>
-              <artifactId>jakarta.servlet.jsp-api</artifactId>
-              <version>${jakarta.servlet.jsp-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.el</groupId>
-              <artifactId>jakarta.el-api</artifactId>
-              <version>${jakarta.el-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.el</groupId>
-              <artifactId>jakarta.el-api</artifactId>
-              <version>${jakarta.el-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.servlet.jsp.jstl</groupId>
-              <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-              <version>${jakarta.servlet.jsp.jstl-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.servlet.jsp.jstl</groupId>
-              <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-              <version>${jakarta.servlet.jsp.jstl-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            -->
+            <!-- Servlet, Pages, Expression Language, WebSocket and Authentication come from the Tomcat APIs below -->
 
-            <!-- This is coupled to Glassfish Faces - Mojorra
-            <dependency>
-              <groupId>jakarta.faces</groupId>
-              <artifactId>jakarta.faces-api</artifactId>
-              <version>${jakarta.faces-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.faces</groupId>
-              <artifactId>jakarta.faces-api</artifactId>
-              <version>${jakarta.faces-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            -->
+            <!-- Faces is not included: its API is coupled to the implementation, TomEE adds it per flavour -->
 
             <dependency>
                 <groupId>jakarta.ws.rs</groupId>
@@ -410,20 +329,6 @@
                 <classifier>sources</classifier>
                 <optional>true</optional>
             </dependency>
-            <!-- From Tomcat
-            <dependency>
-              <groupId>jakarta.websocket</groupId>
-              <artifactId>jakarta.websocket-api</artifactId>
-              <version>${jakarta.websocket-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.websocket</groupId>
-              <artifactId>jakarta.websocket-api</artifactId>
-              <version>${jakarta.websocket-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            -->
             <dependency>
                 <groupId>jakarta.json</groupId>
                 <artifactId>jakarta.json-api</artifactId>
@@ -608,20 +513,6 @@
                 <classifier>sources</classifier>
                 <optional>true</optional>
             </dependency>
-            <!-- From Tomcat
-            <dependency>
-              <groupId>jakarta.authentication</groupId>
-              <artifactId>jakarta.authentication-api</artifactId>
-              <version>${jakarta.authentication-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.authentication</groupId>
-              <artifactId>jakarta.authentication-api</artifactId>
-              <version>${jakarta.authentication-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            -->
             <dependency>
                 <groupId>jakarta.security.enterprise</groupId>
                 <artifactId>jakarta.security.enterprise-api</artifactId>
@@ -672,37 +563,7 @@
                 <classifier>sources</classifier>
                 <optional>true</optional>
             </dependency>
-            <!-- we use Geronimo here because there is an implementation part
-            <dependency>
-              <groupId>jakarta.activation</groupId>
-              <artifactId>jakarta.activation-api</artifactId>
-              <version>${jakarta.activation-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.activation</groupId>
-              <artifactId>jakarta.activation-api</artifactId>
-              <version>${jakarta.activation-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.mail</groupId>
-              <artifactId>jakarta.mail-api</artifactId>
-              <version>${jakarta.mail-api.version}</version>
-            </dependency>
-            <dependency>
-              <groupId>jakarta.mail</groupId>
-              <artifactId>jakarta.mail-api</artifactId>
-              <version>${jakarta.mail-api.version}</version>
-              <classifier>sources</classifier>
-              <optional>true</optional>
-            </dependency>
-            <dependency>
-              <groupId>com.sun.mail</groupId>
-              <artifactId>jakarta.mail</artifactId>
-              <version>${jakarta.mail-api.version}</version>
-            </dependency>
-            -->
+            <!-- Activation comes from Geronimo, as it has an implementation part; Mail is not included -->
             <dependency>
                 <groupId>jakarta.resource</groupId>
                 <artifactId>jakarta.resource-api</artifactId>
@@ -854,60 +715,8 @@
     <dependencies>
 
         <!-- Web Profile -->
-        <!-- From Tomcat
-        <dependency>
-          <groupId>jakarta.servlet</groupId>
-          <artifactId>jakarta.servlet-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.servlet</groupId>
-          <artifactId>jakarta.servlet-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.servlet.jsp</groupId>
-          <artifactId>jakarta.servlet.jsp-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.servlet.jsp</groupId>
-          <artifactId>jakarta.servlet.jsp-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.el</groupId>
-          <artifactId>jakarta.el-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.el</groupId>
-          <artifactId>jakarta.el-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.servlet.jsp.jstl</groupId>
-          <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.servlet.jsp.jstl</groupId>
-          <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        -->
-        <!-- Coupled with Mojorra so we'll include APIs in TomEE dependending on the flavor Plus or PluME
-        <dependency>
-          <groupId>jakarta.faces</groupId>
-          <artifactId>jakarta.faces-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.faces</groupId>
-          <artifactId>jakarta.faces-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        -->
+        <!-- Servlet, Pages, Expression Language, WebSocket and Authentication come from the Tomcat APIs below -->
+        <!-- Faces is not included: its API is coupled to the implementation, TomEE adds it per flavour -->
         <dependency>
             <groupId>jakarta.ws.rs</groupId>
             <artifactId>jakarta.ws.rs-api</artifactId>
@@ -918,18 +727,6 @@
             <classifier>sources</classifier>
             <optional>true</optional>
         </dependency>
-        <!-- From Tomcat
-        <dependency>
-          <groupId>jakarta.websocket</groupId>
-          <artifactId>jakarta.websocket-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.websocket</groupId>
-          <artifactId>jakarta.websocket-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        -->
         <dependency>
             <groupId>jakarta.json</groupId>
             <artifactId>jakarta.json-api</artifactId>
@@ -1080,18 +877,6 @@
             <classifier>sources</classifier>
             <optional>true</optional>
         </dependency>
-        <!-- From Tomcat
-        <dependency>
-          <groupId>jakarta.authentication</groupId>
-          <artifactId>jakarta.authentication-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.authentication</groupId>
-          <artifactId>jakarta.authentication-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        -->
         <dependency>
             <groupId>jakarta.security.enterprise</groupId>
             <artifactId>jakarta.security.enterprise-api</artifactId>
@@ -1135,33 +920,7 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- we use Geronimo here because there is an implementation part
-        <dependency>
-          <groupId>jakarta.activation</groupId>
-          <artifactId>jakarta.activation-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.activation</groupId>
-          <artifactId>jakarta.activation-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.mail</groupId>
-          <artifactId>jakarta.mail-api</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>jakarta.mail</groupId>
-          <artifactId>jakarta.mail-api</artifactId>
-          <classifier>sources</classifier>
-          <optional>true</optional>
-        </dependency>
-        <dependency>
-          <groupId>com.sun.mail</groupId>
-          <artifactId>jakarta.mail</artifactId>
-          <version>${jakarta.mail-api.version}</version>
-        </dependency>
-        -->
+        <!-- Activation comes from Geronimo, as it has an implementation part; Mail is not included -->
         <dependency>
             <groupId>jakarta.resource</groupId>
             <artifactId>jakarta.resource-api</artifactId>
@@ -1235,34 +994,6 @@
             <groupId>org.apache.geronimo.specs</groupId>
             <artifactId>geronimo-j2ee-deployment_1.1_spec</artifactId>
             <version>${geronimo-j2ee-deployment_1.1_spec.version}</version>
-            <optional>true</optional>
-        </dependency>
-
-        <dependency>
-            <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-j2ee-management_1.1_spec</artifactId>
-            <version>${geronimo-j2ee-management_1.1_spec.version}</version>
-            <classifier>sources</classifier>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-j2ee-management_1.1_spec</artifactId>
-            <version>${geronimo-j2ee-management_1.1_spec.version}</version>
-            <optional>true</optional>
-        </dependency>
-
-        <dependency>
-            <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-jaxr_1.0_spec</artifactId>
-            <version>${geronimo-jaxr_1.0_spec.version}</version>
-            <classifier>sources</classifier>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-jaxr_1.0_spec</artifactId>
-            <version>${geronimo-jaxr_1.0_spec.version}</version>
             <optional>true</optional>
         </dependency>
 
