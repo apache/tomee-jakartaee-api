@@ -55,5 +55,43 @@
 
   </properties>
 
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-assembly-plugin</artifactId>
+          <configuration>
+            <!-- Reproducible builds: store every entry as 0644 (file) or 0755 (directory), so the
+                 archives do not depend on the umask of the machine. This keeps the source release
+                 in the Maven staging repository and in Apache Trusted Releases (ATR) the same file. -->
+            <archiverConfig>
+              <fileMode>420</fileMode>
+              <directoryMode>493</directoryMode>
+            </archiverConfig>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.rat</groupId>
+        <artifactId>apache-rat-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-cli</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+            <configuration>
+              <!-- ATR reads the same file from the top directory of the source release -->
+              <excludesFile>${maven.multiModuleProjectDirectory}/.rat-excludes</excludesFile>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>

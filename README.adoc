@@ -1,0 +1,109 @@
+http://www.apache.org/licenses/LICENSE-2.0.html[image:http://img.shields.io/:license-apache-blue.svg[License]]
+https://github.com/apache/tomee-jakartaee-api/actions/workflows/main.yml[image:https://github.com/apache/tomee-jakartaee-api/actions/workflows/main.yml/badge.svg[CI
+Main]]
+https://search.maven.org/artifact/org.apache.tomee/jakartaee-api[image:https://img.shields.io/maven-central/v/org.apache.tomee/jakartaee-api.svg[Maven
+Central]]
+
+== Apache TomEE Jakarta EE API
+
+The Apache TomEE Jakarta EE API is a single jar that holds the Jakarta EE
+APIs used by https://tomee.apache.org[Apache TomEE]. It is built from the
+API jars of the Jakarta EE specifications, of Apache Tomcat and of Apache
+Geronimo, and is checked against the signature tests of the Jakarta EE
+Platform TCK.
+
+Official website: https://tomee.apache.org
+
+'''''
+
+* link:#start-using-the-jakarta-ee-api[Start using the Jakarta EE API]
+* link:#start-developing-the-jakarta-ee-api[Start developing the Jakarta EE API]
+* link:#reproducible-builds[Reproducible builds]
+* link:#releasing[Releasing]
+* link:#contributing[Contributing]
+* link:#license[License]
+
+'''''
+
+=== Start using the Jakarta EE API
+
+Add the jar to your project with the `provided` scope, as Apache TomEE
+ships the APIs:
+
+[source,xml]
+----
+<dependency>
+  <groupId>org.apache.tomee</groupId>
+  <artifactId>jakartaee-api</artifactId>
+  <version>11.0.0-M1</version>
+  <scope>provided</scope>
+</dependency>
+----
+
+The build publishes these artifacts:
+
+* `jakartaee-api-<version>.jar` holds all APIs.
+* `jakartaee-api-<version>-tomcat.jar` leaves out the APIs that Apache
+Tomcat ships itself (Servlet, Pages, Expression Language, WebSocket and
+Authentication).
+* `jakartaee-api-libs-<version>.zip` holds the individual API jars, for
+users who would rather replace single APIs than one large jar.
+* `jakartaee-api-<version>-features.xml` is the Apache Karaf feature
+file.
+
+=== Start developing the Jakarta EE API
+
+The Jakarta EE API is built with Apache Maven >= 3.9.x and Java 17.
+
+....
+mvn clean install
+....
+
+The `api` module builds the jars. The `tck` module downloads the Jakarta
+EE Platform TCK and runs its signature tests against the jar, so the
+first build needs some time and a network connection.
+
+=== Reproducible builds
+
+The build is https://maven.apache.org/guides/mini/guide-reproducible-builds.html[reproducible]:
+two builds of the same commit give the same files, byte for byte. Use
+the same major version of the JDK as the first build; it is recorded in
+the `Build-Jdk-Spec` entry of the jar manifest.
+
+To check a build against a first one of the same commit:
+
+....
+mvn clean install -Papache-release -Dgpg.skip
+mvn clean verify artifact:compare -Papache-release -Dgpg.skip
+....
+
+To check a release, check out its tag and compare with the artifacts on
+Maven Central:
+
+....
+mvn clean verify artifact:compare -Papache-release -Dgpg.skip -Dreference.repo=central
+....
+
+=== Releasing
+
+Releases are made with the `maven-release-plugin` and are voted on
+through https://releases.apache.org[Apache Trusted Releases] (ATR).
+
+* The source release is `jakartaee-api-parent-<version>-source-release.zip`.
+The build stages it in the Maven staging repository, and the same file
+goes to ATR. Upload the staged file, or one built from the tag, and
+compare the SHA-512 checksums of the two; they have to be equal.
+* `.rat-excludes` holds the exclusions for Apache RAT. The build and ATR
+both read it, ATR from the top directory of the source release.
+* `dev-tools/atr` holds the templates of the vote and announcement
+emails, to be set in the settings of the project in ATR.
+
+=== Contributing
+
+The http://tomee.apache.org/community/index.html[community] section from
+the official website offers details on how you can join the mailing
+lists, file tickets, fix bugs and start to contribute to the project.
+
+=== License
+
+http://www.apache.org/licenses/LICENSE-2.0.html[Apache License 2.0]

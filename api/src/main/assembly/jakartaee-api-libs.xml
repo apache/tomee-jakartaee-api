@@ -43,11 +43,13 @@
       <source>${project.basedir}/src/main/legal/META-INF/all/LICENSE</source>
       <outputDirectory>/</outputDirectory>
       <destName>LICENSE</destName>
+      <fileMode>0644</fileMode>
     </file>
     <file>
       <source>${project.basedir}/src/main/legal/META-INF/all/NOTICE</source>
       <outputDirectory>/</outputDirectory>
       <destName>NOTICE</destName>
+      <fileMode>0644</fileMode>
     </file>
   </files>
   <dependencySets>

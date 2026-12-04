@@ -1,0 +1,32 @@
+The Apache {{COMMITTEE}} team is pleased to announce the release of
+Apache {{PROJECT_NAME}} {{VERSION}}.
+
+The Apache TomEE Jakarta EE API is a single jar that holds the Jakarta EE
+APIs used by Apache TomEE. You can read more about Apache TomEE on the
+project website:
+
+  {{HOMEPAGE}}
+
+The source distribution is available from the Apache download area:
+
+  {{DOWNLOAD_URL}}
+
+The jars are distributed by Maven Central:
+
+  <dependency>
+    <groupId>org.apache.tomee</groupId>
+    <artifactId>jakartaee-api</artifactId>
+    <version>{{VERSION}}</version>
+    <scope>provided</scope>
+  </dependency>
+
+Changes in this version:
+
+[Add the main changes of this release]
+
+Please let us know [1] if you encounter any problems.
+
+On behalf of the Apache {{COMMITTEE}} team,
+{{YOUR_FULL_NAME}} ({{YOUR_ASF_ID}})
+
+[1] {{BUG_DATABASE}}
