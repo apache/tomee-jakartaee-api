@@ -54,7 +54,7 @@
         <tomcat.version>11.0.11</tomcat.version>
 
         <!--  Full platform -->
-        <geronimo-activation_2.0_spec.version>1.0.0</geronimo-activation_2.0_spec.version>
+        <geronimo-activation_2.1_spec.version>1.2.0</geronimo-activation_2.1_spec.version>
         <jakarta.authorization-api.version>3.0.0</jakarta.authorization-api.version>
         <jakarta.batch-api.version>2.1.1</jakarta.batch-api.version>
         <jakarta.enterprise.concurrent-api.version>3.1.1</jakarta.enterprise.concurrent-api.version>
@@ -180,7 +180,7 @@
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <manifestEntries>
                                         <Export-Package>
-                                            jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.ws.rs
+                                            jakarta.activation,jakarta.activation.spi,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.ws.rs
                                         </Export-Package>
                                         <Import-Package>org.apache.geronimo.osgi.registry.api;resolution:=optional
                                         </Import-Package>
@@ -242,7 +242,7 @@
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <manifestEntries>
                                         <Export-Package>
-                                            jakarta.activation,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.servlet,jakarta.servlet.http,jakarta.ws.rs
+                                            jakarta.activation,jakarta.activation.spi,jakarta.annotation,jakarta.annotation.security,jakarta.ejb,jakarta.ejb.spi,jakarta.interceptor,jakarta.resource,jakarta.resource.cci,jakarta.resource.spi,jakarta.resource.spi.endpoint,jakarta.resource.spi.security,jakarta.resource.spi.work,jakarta.security.jacc,jakarta.jms,jakarta.persistence,jakarta.persistence.spi,jakarta.transaction,jakarta.servlet,jakarta.servlet.http,jakarta.ws.rs
                                         </Export-Package>
                                         <Import-Package>org.apache.geronimo.osgi.registry.api;resolution:=optional
                                         </Import-Package>
@@ -553,13 +553,13 @@
             </dependency>
             <dependency>
                 <groupId>org.apache.geronimo.specs</groupId>
-                <artifactId>geronimo-activation_2.0_spec</artifactId>
-                <version>${geronimo-activation_2.0_spec.version}</version>
+                <artifactId>geronimo-activation_2.1_spec</artifactId>
+                <version>${geronimo-activation_2.1_spec.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.geronimo.specs</groupId>
-                <artifactId>geronimo-activation_2.0_spec</artifactId>
-                <version>${geronimo-activation_2.0_spec.version}</version>
+                <artifactId>geronimo-activation_2.1_spec</artifactId>
+                <version>${geronimo-activation_2.1_spec.version}</version>
                 <classifier>sources</classifier>
                 <optional>true</optional>
             </dependency>
@@ -911,11 +911,11 @@
         </dependency>
         <dependency>
             <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-activation_2.0_spec</artifactId>
+            <artifactId>geronimo-activation_2.1_spec</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.geronimo.specs</groupId>
-            <artifactId>geronimo-activation_2.0_spec</artifactId>
+            <artifactId>geronimo-activation_2.1_spec</artifactId>
             <classifier>sources</classifier>
             <optional>true</optional>
         </dependency>
