@@ -86,7 +86,7 @@
             <phase>verify</phase>
             <configuration>
               <!-- ATR reads the same file from the top directory of the source release -->
-              <excludesFile>${maven.multiModuleProjectDirectory}/.rat-excludes</excludesFile>
+              <excludesFile>${session.executionRootDirectory}/.rat-excludes</excludesFile>
             </configuration>
           </execution>
         </executions>
